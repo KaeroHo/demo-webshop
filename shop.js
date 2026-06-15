@@ -1,7 +1,7 @@
 const PRODUCTS = {
   apple: { name: "Apple", emoji: "🍏" },
   banana: { name: "Banana", emoji: "🍌" },
-  lemon: { name: "Lemon", emoji: "🍋" },
+  lemon: { name: "Lemon", emoji: "🍋", allergies: ["citrus allergy"] },
   strawberry: { name: "Strawberry", emoji: "🍓" },
 };
 
@@ -62,6 +62,43 @@ function renderBasket() {
     }
   });
   if (cartButtonsRow) cartButtonsRow.style.display = "flex";
+}
+
+/**
+ * Render allergy warnings for a product into a container on the page.
+ * Usage on product pages:
+ *   <div id="allergyInfo"></div>
+ *   <script>renderAllergies('lemon', '#allergyInfo');</script>
+ */
+function renderAllergies(productKey, containerSelector) {
+  try {
+    const product = PRODUCTS[productKey];
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    container.innerHTML = '';
+    if (!product || !product.allergies || !Array.isArray(product.allergies) || product.allergies.length === 0) {
+      return;
+    }
+    // create warning list
+    const wrapper = document.createElement('div');
+    wrapper.className = 'allergy-wrapper';
+    const title = document.createElement('div');
+    title.className = 'allergy-title';
+    title.textContent = 'Allergy information:';
+    wrapper.appendChild(title);
+    const ul = document.createElement('ul');
+    ul.className = 'allergy-list';
+    product.allergies.forEach((a) => {
+      const li = document.createElement('li');
+      li.className = 'allergy-warning';
+      li.textContent = a;
+      ul.appendChild(li);
+    });
+    wrapper.appendChild(ul);
+    container.appendChild(wrapper);
+  } catch (err) {
+    console.warn('renderAllergies error:', err);
+  }
 }
 
 function renderBasketIndicator() {

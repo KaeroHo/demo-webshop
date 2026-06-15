@@ -46,6 +46,7 @@
         <div class="product-desc" aria-label="Slot description">
           Spin the reel to get a random fruit added to your basket.
         </div>
+        <div id="allergyInfo"></div>
         <div class="slot-reel" id="slotReel">🍏</div>
         <div>
           <button id="spinBtn" class="spin-btn">Add to Basket</button>
@@ -64,6 +65,9 @@
     </footer>
     <script src="shop.js"></script>
     <script>
+      // render allergies for the slot page context (shows general notes if needed)
+      renderAllergies('slot', '#allergyInfo');
+      // Note: 'slot' key is informational; actual selected fruits will display their allergy warnings on their product pages.
       // Read available product keys from PRODUCTS
       const FRUIT_KEYS = Object.keys(PRODUCTS);
       const FRUIT_EMOJIS = FRUIT_KEYS.map((k) => PRODUCTS[k].emoji || "?");
