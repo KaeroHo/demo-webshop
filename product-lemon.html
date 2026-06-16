@@ -40,6 +40,7 @@
         <div class="product-desc" aria-label="Product description">
           When life gives you lemons, make a website.
         </div>
+        <div id="allergyInfo"></div>
         <div class="button-container">
           <button
             id="addToBasket"
@@ -65,6 +66,7 @@
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("lemon");
       };
+      renderAllergies('lemon', '#allergyInfo');
     </script>
   </body>
 </html>

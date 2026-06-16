@@ -40,6 +40,7 @@
         <div class="product-desc" aria-label="Product description">
           Nature's energy bar. Also, monkeys approve!
         </div>
+        <div id="allergyInfo"></div>
         <div class="button-container">
           <button
             id="addToBasket"
@@ -65,6 +66,7 @@
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("banana");
       };
+      renderAllergies('banana', '#allergyInfo');
     </script>
   </body>
 </html>

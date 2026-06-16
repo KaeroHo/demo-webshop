@@ -40,6 +40,7 @@
         <div class="product-desc" aria-label="Product description">
           Keeps the doctor away (unless you throw it at them).
         </div>
+        <div id="allergyInfo"></div>
         <div class="button-container">
           <button
             id="addToBasket"
@@ -65,6 +66,8 @@
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("apple");
       };
+      // render allergy info (if any)
+      renderAllergies('apple', '#allergyInfo');
     </script>
   </body>
 </html>
